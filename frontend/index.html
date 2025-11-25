@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>my sample API + Flask Backend Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #fafcfb;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #178f4b;
+      margin-bottom: 20px;
+    }
+
+    .button-group {
+      margin: 20px 0;
+    }
+
+    button {
+      margin: 8px;
+      padding: 10px 16px;
+      background-color: #4c5156;
+      color: rgb(20, 162, 72);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background-color: #e84716;
+    }
+
+    input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-right: 10px;
+      font-size: 15px;
+    }
+
+    #output {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #333;
+      background-color: #6c6598;
+      padding: 15px;
+      border-radius: 8px;
+      display: inline-block;
+      min-width: 250px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Sample Fetch API Frontend </h1>
+
+  <div class="button-group">
+    <h3>🌐 FastAPI Endpoints</h3>
+    <button onclick="callAPI('')">FastAPI Root</button>
+    <button onclick="callAPI('about')">FastAPI About</button>
+    <button onclick="callAPI('status')">FastAPI Status</button>
+  </div>
+
+  <div class="button-group">
+    <h3>👋 API</h3>
+    <input type="text" id="nameInput" placeholder="Enter your name" />
+    <button onclick="sayHello()">Say Hello</button>
+  </div>
+
+  <div class="button-group">
+    <h3>🔥 Demo</h3>
+    <button onclick="callAPI('flask/')">Flask Root</button>
+    <button onclick="callAPI('flask/about')">Flask About</button>
+  </div>
+
+  <p id="output">Click a button to see the backend response here.</p>
+
+  <script>
+    const BASE_URL = "http://127.0.0.1:8000/";
+
+    // Calls any endpoint and displays text output
+    async function callAPI(endpoint) {
+      try {
+        const res = await fetch(BASE_URL + endpoint);
+        const data = await res.text();
+        document.getElementById("output").textContent = data;
+      } catch (err) {
+        document.getElementById("output").textContent = "⚠️ Error connecting to backend!";
+      }
+    }
+
+    // Calls FastAPI hello endpoint
+    function sayHello() {
+      const name = document.getElementById("nameInput").value.trim() || "Guest";
+      callAPI("hello/" + encodeURIComponent(name));
+    }
+  </script>
+
+</body>
+</html>
